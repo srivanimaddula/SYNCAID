@@ -1,0 +1,85 @@
+SYNCAID   /   Hackathon prototype
+Individual contributions. Collective impact.
+
+OPTION A    Solo demo, no installation
+Extract the complete ZIP. Open index.html in Chrome or Edge.
+No App Studio, Node, account or internet connection is needed.
+Use one tab. The browser tries to save the rehearsal locally.
+Click Fresh demo in the footer to start over from any role by
+switching to Coordinator first.
+
+60-SECOND DEMO
+1. Read the shortage. 70 of 80 food packets have been delivered.
+2. Click Contribute 10, then Confirm contribution.
+3. Coverage reaches 100%. The delivered count stays at 70.
+4. Click Claim task, then Confirm pickup, then Confirm receipt.
+5. Show the audience 80 delivered and the Completed tab.
+In solo mode these buttons switch roles for you. To try your
+own numbers select Requester, New request, then Review request.
+Switch to Provider and add supplies. Use Resources for stock.
+
+OPTION B    Shared room on a private network
+Use a stable computer with Node.js 20 or newer (nodejs.org).
+No npm install or App Studio required. Connect the laptop and
+phones to the same trusted Wi-Fi or private hotspot. Use only
+fictional names, quantities and zones.
+
+1. Extract the ZIP. Double-click Start-Windows.bat on Windows.
+   Alternatively, open a terminal in this folder and run
+   node server.js
+2. Keep the terminal open. Open http://127.0.0.1:8787 on the
+   laptop in one browser. First local browser becomes host.
+   If already open, use that window.
+3. Click Invite. Scan the code with each phone's camera or
+   type the displayed phone URL and room code into a browser.
+   Use separate devices or browser profiles for separate roles.
+4. Phone A joins as Requester. Tick Play Mira before joining
+   to handle the example deliveries. Phone B joins as Volunteer.
+   Invite the judge to join as Provider and contribute 10 packets.
+5. Volunteer claims and picks up the task. Mira confirms receipt.
+   Watch the laptop's dashboard throughout.
+6. To start from scratch, host clicks New room, enters a name,
+   then invites everyone again. Approve each new request under
+   Requests > Review request. A contribution can match multiple
+   requests. Each resulting task must be confirmed separately.
+7. Press Ctrl+C in the terminal to stop hosting. The server
+   keeps one room in memory. Stopping it erases that session.
+   The solo and shared sessions are independent.
+
+TROUBLESHOOTING
+- Opening index.html always runs solo. Use the laptop's host URL
+  for shared mode. A phone cannot reach your laptop via localhost.
+- If multiple addresses appear, select your laptop's Wi-Fi IPv4
+  address in Invite. Windows ipconfig displays it under Wi-Fi.
+  If automatic detection fails, in CMD run set SYNC_IP=192.168.1.20
+  with your actual IPv4 address, then node server.js.
+- Campus Wi-Fi may block device-to-device traffic. Try a trusted
+  mobile hotspot. Keep the firewall enabled and allow Node only
+  on a trusted private network if permitted.
+- If port 8787 is occupied, set PORT=8788 in CMD before running
+  node server.js and use the URL printed in that terminal.
+- Refresh to reconnect. Avoid leaving with active tasks. If a
+  guest loses the session cookie, a volunteer task may be stranded.
+  Use Fresh demo and rejoin for a new rehearsal.
+- The entire example history is fictional. The live count only
+  includes connected sessions. Approved requests are ordered by
+  priority, then age. Earlier reservations stay in place.
+- Optional developer test: node test.js uses port 17867 on loopback
+  and tests the JS and server flows with simulated clients.
+
+LIMITATIONS
+Private rehearsal only. Shared mode listens on network interfaces
+using plain HTTP. All room members can see the sample records.
+Demo role selection and codes are not production authentication.
+Do not expose it publicly or use real personal or emergency data.
+This independent HTML/CSS/JS + Node prototype uses server-sent
+events. It does not implement Flutter, Serverpod, PostgreSQL or
+Cloud deployment required by the hackathon. Use it for a concept
+demo or as a reference for the final implementation.
+
+SOURCE
+index.html contains the solo UI and embedded engine.js logic.
+server.js uses engine.js for the same matching rules.
+If editing engine.js, update its embedded copy in index.html.
+Lucide icon license is included. QRCode is the QR generator by
+Kazuhiko Arase from qrcode-terminal, bundled with its notices.
