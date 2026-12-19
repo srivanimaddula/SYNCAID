@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncAid • Relief coordination</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e31;--muted:#607679;--teal:#006f62;--line:#e0e8e6;--bg:#f4f7f6}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;cursor:pointer;padding:0;font-size:14px;transition:.16s}
+button:hover{filter:brightness(.91);transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait}svg{flex-shrink:0;vertical-align:middle}
+.wrap{width:min(1176px,92%);margin:auto}
+.flex,.row,.actions,.bar,nav,.tabs{display:flex;align-items:center;gap:12px}.row,.bar{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}.bar{height:75px}
+.logo{display:flex;align-items:center;font-size:25px;font-weight:750;letter-spacing:-1.2px;gap:9px}
+nav{height:100%;gap:30px}nav button{height:100%;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px}nav button.active{color:var(--teal);border-color:var(--teal)}
+.btn,.outline,.soft{border-radius:10px;padding:11px 17px;line-height:20px}.btn{background:var(--teal);color:white}.outline{background:#fff;border:1px solid #d8e3e0}.soft{background:#e5f5ed;color:var(--teal)}
+.small{font-size:13px;padding:7px 12px}.link{color:var(--teal);font-size:13px}
+.status,.pill,.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.5;color:var(--teal)}
+.status:before{content:"";width:8px;height:8px;border-radius:100%;background:#15ac79;box-shadow:0 0 0 4px #e0f6e9}.off:before{background:#bd6623;box-shadow:none}
+.pill,.tag{padding:4px 10px;background:#e6f6ee;border-radius:20px}.tag{color:#586870;background:#edf1f2}.orange{color:#a34e12;background:#fff1df}.blue{color:#325e9a;background:#e9f1ff}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,35px);line-height:1.24;letter-spacing:-1.3px}h2{font-size:19px;letter-spacing:-.5px}h3{font-size:16px}
+.muted,small{color:var(--muted);font-size:13px}small{display:block}.intro{margin:33px 0 24px}.intro .flex{margin-top:9px;flex-wrap:wrap;gap:10px}
+select,input{background:white;border:1px solid #cedbd7;border-radius:10px;width:100%;padding:11px 13px;font-size:16px}.role{width:auto;font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:21px;margin-bottom:21px;align-items:start}
+.top{align-items:stretch}.card,.hero{padding:25px;border-radius:19px;background:white;box-shadow:0 2px 4px #193f3b04;border:1px solid var(--line);min-width:0}
+.hero{color:white;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:31px;background:linear-gradient(115deg,#073936,#095750);border:0;isolation:isolate}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 81% 50%,transparent 0 14px,#89e5b51f 15px,transparent 16px);mask-image:linear-gradient(90deg,transparent 19%,black)}
+.hero h2{font-size:clamp(25px,2.55vw,34px);line-height:1.1;letter-spacing:-1.1px;margin:17px 0 11px}.hero p{color:#cfebe3;font-size:14px}.hero .btn{background:#b4f2ac;color:#113e32;margin-top:23px}
+.eyebrow{font-size:11px;letter-spacing:1.65px;color:#b4f2ac;font-weight:700;gap:8px}
+.ring{flex:0 0 36%;position:relative;max-width:190px;aspect-ratio:1;display:grid;place-items:center;text-align:center}.ring svg{position:absolute;inset:0;width:100%;height:100%}.ring strong{font-size:clamp(24px,2.6vw,36px);letter-spacing:-1.4px;line-height:1.2}.ring small{color:#cef0e2}
+.coverage{display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+.ico{display:grid;place-items:center;border-radius:12px;width:42px;height:42px;flex-shrink:0;background:#e7f5ef;color:var(--teal)}.c0{background:#fff1df;color:#ba611d}.c1{background:#e7f2ff;color:#346fbc}.c2{background:#f0eaff;color:#7951bc}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}.track{background:#eaf0ee;height:7px;border-radius:30px;overflow:hidden;margin-top:8px}.track i{display:block;height:100%;background:#17a383;border-radius:30px}.track i.partial{background:#f5a650}
+.section{margin-bottom:18px}.tabs{gap:22px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{padding:0 0 11px;border-bottom:2px solid transparent;color:var(--muted);font-size:13px;white-space:nowrap}.tabs .active{color:var(--teal);border-color:var(--teal)}
+.line{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}.line:last-child{border:0;padding-bottom:0}.line small{margin-top:4px}.line .actions{margin-top:12px;flex-wrap:wrap}
+.feed{display:flex;gap:13px;padding:11px 0;font-size:14px;align-items:flex-start;overflow-wrap:anywhere}.feed .ico{width:32px;height:32px;border-radius:50%}.feed time{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:2px}
+footer{padding:0 0 30px;flex-wrap:wrap}footer button{font-size:13px;color:var(--muted)}
+dialog{border:none;border-radius:20px;width:min(440px,94%);padding:26px;box-shadow:0 20px 80px #05211f22;color:var(--ink)}
+dialog::backdrop{background:#091f2366;backdrop-filter:blur(3px)}
+label{display:block;margin:16px 0 5px;font-size:14px;font-weight:600}form .btn,.wide{width:100%;margin-top:18px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#123835;padding:13px 20px;border-radius:12px;color:white;max-width:94%;width:max-content;box-shadow:0 6px 30px #0002}
+.empty{padding:28px 8px;text-align:center;color:var(--muted)}
+details{margin:12px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}
+.join{margin:8vh auto;max-width:440px;width:92%}.join h1{margin:27px 0 5px}
+#qr{margin:14px auto;text-align:center}#qr svg{width:min(100%,225px)}
+#url{word-break:break-all}
+@media(max-width:990px){.wrap{width:94%}.grid{grid-template-columns:1.13fr 1fr;gap:14px}.card,.hero{padding:20px}nav{gap:16px}nav svg{display:none}.hero .btn{font-size:13px;padding:10px}.intro .actions{gap:6px}}
+@media(max-width:800px){.wrap{width:92%}.grid{grid-template-columns:1fr;margin-bottom:14px}.bar{height:auto;flex-wrap:wrap;padding:13px 0 0;gap:6px}nav{order:3;width:100%;justify-content:space-around;height:44px}nav svg{display:inline}.intro{align-items:flex-start;flex-direction:column;margin:21px 0 16px}.intro .actions{width:100%;gap:9px;flex-wrap:wrap}.hero{padding:25px}.ring{max-width:158px}.status{font-size:11px}.logo{font-size:22px}.tabs{gap:16px}}
+@media(max-width:510px){.hero{padding:20px 16px;gap:5px}.hero h2{font-size:23px;margin:12px 0}.hero p{font-size:13px}.hero .btn{font-size:12px;gap:5px;padding:9px 10px;margin-top:16px}.ring strong{font-size:22px}.ring small{font-size:11px}.eyebrow{font-size:10px;letter-spacing:1px}nav button{font-size:13px;gap:5px}.bar .actions{gap:9px}.bar .outline{padding:7px 9px;font-size:12px}.intro .btn,.intro .role{font-size:13px;padding:10px}.card{padding:17px}.tabs{gap:13px}.line>.row{flex-wrap:wrap}.line>.row>.flex{flex:1 1 175px}.line .ico{display:none}.line>.row>.pill{font-size:11px}.feed{font-size:13px}.intro .flex{font-size:12px}.feed time{font-size:11px}}
+</style></head><body>
+<div id="root"></div><dialog id="modal"></dialog><div id="toast" hidden></div>
+<script>
+'use strict';
+const items=['Food packets','Water bottles','Blankets','Hygiene kits','Chargers','Stationery kits'];
+const roles=['Coordinator','Provider','Requester','Volunteer'];
+const zones=['Zone A','Zone B','Zone C','Zone D'];
+const levels=['Normal','Medium','High'];
+function check(value,msg='This action is unavailable. Refresh your view.'){if(!value)throw Error(msg)}
+function label(v){check(typeof v==='string'&&v.trim().length>0&&v.length<=36,'Enter a name (1–36 characters).');return v.trim()}
+function log(s,icon,text){s.log.unshift({icon,text,time:Date.now()});s.log.length=Math.min(s.log.length,60)}
+function fresh(demo=true,name='Community Relief Camp'){
+ const s={name:label(name),demo,ended:false,offers:[],needs:[],tasks:[],log:[],rev:1};
+ if(demo){
+  const p={id:'sample1',name:'Asha',role:'Provider'},r={id:'sample2',name:'Mira',role:'Requester'};
+  for(const [c,n] of [[0,50],[0,20],[1,30],[2,15]])act(s,p,{op:'offer',c,n,z:c===2||n===20?1:0});
+  for(const [c,n,l,z] of [[0,30,2,2],[0,25,1,1],[1,30,1,2],[2,10,2,3],[0,25,0,3]]){
+   act(s,r,{op:'need',c,n,z,l});
+   act(s,{id:'host',name:'Host',role:roles[0]},{op:'approve',id:s.needs.length-1,l})
+  }
+  for(const t of s.tasks){t.v='sample3'; t.by='Ravi';t.state=3}
+  s.log=[];
+  log(s,'Package','Asha contributed 70 food packets');
+  log(s,'CheckCheck','Mira confirmed receipt of 30 water bottles');
+  log(s,'CheckCheck','Ravi delivered 10 blankets to Zone D');
+  log(s,'Truck','Mira received 15 of 25 food packets in Zone D');
+  log(s,'Radar','Zone D still needs 10 food packets');
+ }return s
+}
+function amount(s,r,min=0){return s.tasks.reduce((a,t)=>a+(t.r===r.id&&t.state>=min?t.n:0),0)}
+function stats(s){return items.map((name,c)=>{
+ const rr=s.needs.filter(r=>r.c===c&&r.ok),total=rr.reduce((a,r)=>a+r.n,0),covered=rr.reduce((a,r)=>a+amount(s,r),0),done=rr.reduce((a,r)=>a+amount(s,r,3),0),free=s.offers.filter(o=>o.c===c).reduce((a,o)=>a+o.left,0);
+ return {c,name,total,covered,done,free,missing:total-covered,pct:total?+(covered*100/total).toFixed(1):0}
+})}
+function match(s){
+ const queue=s.needs.filter(r=>r.ok).sort((a,b)=>b.l-a.l||a.id-b.id);
+ for(const r of queue){
+ let left=r.n-amount(s,r);
+ for(const o of s.offers.filter(o=>o.c===r.c&&o.left).sort((a,b)=>Number(b.z===r.z)-Number(a.z===r.z)||a.id-b.id)){
+ if(!left)break;
+ const n=Math.min(left,o.left);o.left-=n;left-=n;
+ s.tasks.push({id:s.tasks.length,r:r.id,o:o.id,n,state:0});
+ log(s,'Route','Reserved '+n+' '+items[r.c].toLowerCase()+' for '+zones[r.z]+' · '+levels[r.l]+' priority')
+ }
+ }
+}
+function act(s,p,a){
+ const {op,c,z,n,l,id}=a;
+ const host=p.role===roles[0];
+ check(!s.ended,'Session ended.');
+ if(op==='offer'||op==='need'){
+ check(p.role===roles[op==='offer'?1:2]);
+ check(Number.isInteger(n)&&n>=1&&n<=10000,'Quantity must be 1–10,000.');
+ check(Number.isInteger(c)&&items[c]&&Number.isInteger(z)&&zones[z]);
+ const base={c,z,n,owner:p.id,name:p.name};
+ if(op==='offer'){
+ s.offers.push({...base,id:s.offers.length,left:n});
+ log(s,'Package',p.name+' added '+n+' '+items[c].toLowerCase());
+ match(s)
+ }else{
+ check(Number.isInteger(l)&&levels[l]);
+ s.needs.push({...base,id:s.needs.length,l,ok:false});
+ log(s,'ClipboardList',p.name+' requested '+n+' '+items[c].toLowerCase())
+ }
+ }else if(op==='approve'){
+ const r=s.needs[id];check(host&&r&&!r.ok&&Number.isInteger(l)&&levels[l]);r.l=l;r.ok=true;
+ log(s,'BadgeCheck','Approved request #'+(r.id+1)+' · '+levels[l]+' priority');match(s)
+ }else if(op==='end'){
+ check(host);s.ended=true;log(s,'Flag','Coordinator closed this session')
+ }else{
+ check(Number.isInteger(id));const t=s.tasks[id];check(t);
+ const r=s.needs[t.r];
+ if(op==='claim'){check(p.role===roles[3]&&t.state===0,'This task is already assigned or unavailable.');t.v=p.id;t.by=p.name}
+ else if(op==='pickup'){check(p.role===roles[3]&&p.id===t.v&&t.state===1)}
+ else if(op==='confirm'){check(t.state===2&&p.role===roles[2]&&p.id===r.owner)}
+ else throw Error('Unknown action');
+ t.state++;log(s,['','Hand','Truck','CheckCheck'][t.state],p.name+['',' claimed ',' picked up ',' confirmed receipt of '][t.state]+t.n+' '+items[r.c].toLowerCase())
+ }
+ s.rev++;return s
+}
+if(typeof module!=='undefined')module.exports={act,fresh,label,check,roles,stats}
+
+const icons={"Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","Truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","Radar":"<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\"/><path d=\"M4 6h.01\"/><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\"/><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\"/><path d=\"M12 18h.01\"/><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"m13.41 10.59 5.66-5.66\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","Route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","Hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","QrCode":"<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\"/><path d=\"M21 21v.01\"/><path d=\"M12 7v3a2 2 0 0 1-2 2H7\"/><path d=\"M3 12h.01\"/><path d=\"M12 3h.01\"/><path d=\"M12 16v.01\"/><path d=\"M16 12h1\"/><path d=\"M21 12v.01\"/><path d=\"M12 21v-1\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","Utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>","BedDouble":"<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"/><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/><path d=\"M12 4v6\"/><path d=\"M2 18h20\"/>","HeartPulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","Plug":"<path d=\"M12 22v-5\"/><path d=\"M15 8V2\"/><path d=\"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z\"/><path d=\"M9 8V2\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","HandHeart":"<path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\"/><path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\"/><path d=\"m2 15 6 6\"/><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Wifi":"<path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/>","WifiOff":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","PackageCheck":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","LogOut":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","Smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>"};
+const $=id=>document.getElementById(id),root=$('root'),modal=$('modal'),solo=location.protocol==='file:';
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icon=(k,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+const logo='<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#006f62"/><path d="M8 18h6a4 4 0 0 0 4-4V8M18 28v-6a4 4 0 0 1 4-4h6" stroke="#c2ffae" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="25" cy="11" r="3" fill="white"/><circle cx="11" cy="25" r="3" fill="white"/></svg>SyncAid</div>';
+let s,me,room={},view=0,tab=0,online=false,busy=false,events,timer;
+const resourceIcon=c=>'<div class="ico c'+c+'">'+icon(['Utensils','Droplets','BedDouble','HeartPulse','Plug','Pencil'][c],21)+'</div>';
+function btn(text,fn,ic='',css='btn'){return '<button class="'+css+'" onclick="'+fn+'">'+(ic?icon(ic):'')+text+'</button>'}
+function pill(t,style=''){return '<span class="pill '+style+'">'+t+'</span>'}
+function choices(arr,i){return arr.map((x,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(x)+'</option>').join('')}
+function say(m){clearTimeout(timer);$('toast').textContent=m;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3300)}
+function popup(title,body){modal.innerHTML='<div class="row section"><h2>'+title+'</h2>'+btn('','modal.close()','X','outline small')+'</div>'+body+'<p id="err" style="color:#b64c22"></p>';modal.showModal()}
+function warn(m){if(modal.open&&$('err'))$('err').textContent=m;else if($('joinerr'))$('joinerr').textContent=m;else say(m)}
+const personas=roles.map((role,i)=>({role,id:['host','provider','sample2','volunteer'][i],name:['Host','Asha','Mira','Ravi'][i]}));
+const key='syncaid-demo-v1';
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+async function api(payload){
+ const res=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const d=await res.json();if(!res.ok)throw Error(d.error);return d
+}
+function use(d){room=d;s=d.state;me=d.who;draw()}
+function stream(){
+ events?.close();events=new EventSource('/events');
+ events.onmessage=e=>{online=true;use(JSON.parse(e.data))};
+ events.onerror=()=>{online=false;draw()};
+ events.addEventListener('reset',()=>location.replace(location.pathname+'?new='+Date.now()))
+}
+async function init(){
+ if(solo){try{s=JSON.parse(localStorage.getItem(key))}catch{}s=s||fresh();me=personas[0];draw();return}
+ try{
+ const d=await api({op:'hello'});if(d.join)return joinPage(d.demo);
+ use(d);stream()
+ }catch(e){root.innerHTML='<div class="card join">'+logo+'<p class="section">Could not reach the room. Check that the host server is running.</p>'+btn('Retry','init()')+'</div>'}
+}
+function joinPage(demo){
+ root.innerHTML='<div class="card join">'+logo+'<h1>Join a room</h1><p class="muted">Use the code on your coordinator’s screen.</p><form onsubmit="join(event)"><label>Room code</label><input id="code" required maxlength="6" value="'+esc(location.hash.slice(1,7))+'" style="text-transform:uppercase"><label>Nickname</label><input id="nick" maxlength="24" required placeholder="Your first name"><label>How will you help?</label><select id="role" onchange="joinRole()">'+choices(roles.slice(1),0)+'</select>'+(demo?'<div id="miraBox" hidden><label><input style="width:auto" type="checkbox" id="mira" onchange="joinRole()"> Play Mira, the sample recipient</label><small>Confirm deliveries for the example requests.</small></div>':'')+'<button class="btn">Join room '+icon('ArrowRight')+'</button><p id="joinerr" style="color:#b64c22"></p></form><br><small>Private network prototype · Use fictional data only</small></div>'
+}
+function joinRole(){if($('miraBox')){$('miraBox').hidden=$('role').value!=='1';$('nick').disabled=!$('miraBox').hidden&&$('mira').checked}}
+function join(e){e.preventDefault();run({op:'join',role:roles[1+Number($('role').value)],name:$('nick').disabled?'Mira':$('nick').value,code:$('code').value.trim().toUpperCase(),mira:$('nick').disabled})}
+async function run(a){
+ if(busy)return;busy=true;
+ try{
+ if(solo){
+ if(a.op==='new'){s=fresh(a.demo,a.demo?'Community Relief Camp':a.name);me=personas[0]}else act(s,me,a);save()
+ }else{
+ const d=await api({...a,rev:s?.rev});
+ if(a.op==='leave'){events?.close();location.reload();return}
+ use(d);if(a.op==='join'){history.replaceState(null,'',location.pathname);stream()}
+ }
+ modal.close();
+ if(['offer','claim','pickup','confirm'].includes(a.op)){tab=0;view=0}
+ if(a.op==='need'||a.op==='approve'){tab=1;view=0}
+ if(a.op==='new'){tab=0;view=0}
+ draw();say(({new:'Room ready',offer:'Contribution recorded',need:'Request sent for approval',approve:'Request approved',join:'Joined the room',claim:'Task claimed',pickup:'Pickup recorded',confirm:'Delivery confirmed',end:'Room closed'})[a.op])
+ }catch(e){warn(e.message)}finally{busy=false}
+}
+function go(i){view=i;draw()}
+function changeRole(i){me=personas[Number(i)];tab=0;view=0;draw()}
+function setTab(i){tab=i;draw()}
+function head(){
+ return '<header><div class="wrap bar">'+logo+'<nav>'+['Overview','Resources','Activity'].map((x,i)=>btn(x,'go('+i+')',['LayoutDashboard','Boxes','Activity'][i],i===view?'active':'')).join('')+'</nav><div class="actions"><span class="status '+(!solo&&!online?'off':'')+'">'+(solo?'Solo demo':online?room.online+' online':'Reconnecting')+'</span>'+(me.id==='host'?btn(solo?'Use phones':'Invite','invite()','QrCode','outline'):btn('Leave','leave()','LogOut','outline small'))+'</div></div></header>'
+}
+function intro(){
+ const role=roles.indexOf(me.role), actions=[btn('New room','newRoom()','Plus'),btn('Add supplies','showEntry(1)','Plus'),btn('New request','showEntry(2)','Plus'),btn('View tasks','go(0);setTab(0);$("work").scrollIntoView()','Truck')];
+ return '<div class="intro row"><div><h1>'+esc(s.name)+'</h1><div class="flex muted">'+pill(s.ended?'Ended':s.demo?'Demo room':'Live room',s.ended?'orange':'')+(solo?'Switch roles to rehearse':esc(me.name)+' · '+me.role+(room.code?' · '+room.code:''))+'</div></div><div class="actions">'+(solo?'<select aria-label="Act as" class="role" onchange="changeRole(this.value)">'+choices(roles,role)+'</select>':'')+(s.ended?(role===0?actions[0]:''):actions[role])+'</div></div>'
+}
+function hero(data){
+ const x=[...data].filter(x=>x.total).sort((a,b)=>a.pct-b.pct)[0],gap=x?.missing;
+ const h=s.ended?'Session complete':!x?'Ready for requests':gap?gap+' more '+x.name.toLowerCase().replace(/s$/,gap===1?'':'s')+' needed':'All requests covered';
+ const desc=!x?'Approve a request to start matching.':x.covered+' of '+x.total+' '+x.name.toLowerCase()+' covered · '+x.done+' delivered';
+ let call=gap&&(solo||me.role===roles[1])?btn('Contribute '+gap,'showEntry(1,'+x.c+','+Math.min(gap,10000)+')','Plus'):btn('View resources','go(1)','Boxes');
+ if(!gap&&view===0&&s.tasks.some(t=>t.state<3))call=btn('View deliveries','setTab(0);$("work").scrollIntoView()','Truck');
+ return '<div class="hero"><div><div class="flex eyebrow">'+icon('Radar',19)+' SHORTAGE RADAR</div><h2>'+h+'</h2><p>'+desc+'</p>'+(s.ended?'':call)+'</div><div class="ring"><svg viewBox="0 0 120 120"><g fill="none" stroke-width="8"><circle cx="60" cy="60" r="50" stroke="#ffffff25"/><circle cx="60" cy="60" r="50" transform="rotate(-90 60 60)" pathLength="100" stroke-dasharray="'+(x?.pct||0)+' 100" stroke-linecap="round" stroke="#b4f2ac"/></g></svg><div><strong>'+(x?x.pct+'%':'—')+'</strong><small>'+(x?x.name:'Coverage')+'</small></div></div></div>'
+}
+function coverage(data,full=false){
+ return '<section class="card coverage"><div class="row"><h2>Resource coverage</h2>'+(full?'':btn('View all','go(1)','ChevronRight','link'))+'</div>'+data.filter(x=>full||x.total||x.free).map(x=>'<div class="flex">'+resourceIcon(x.c)+'<div class="grow"><div class="row"><b>'+x.name+'</b><span class="muted">'+(x.total?x.covered+' / '+x.total:x.free+' available')+'</span></div><div class="track"><i class="'+(x.missing?'partial':'')+'" style="width:'+x.pct+'%"></i></div>'+(full?'<small>'+x.free+' available · '+(x.covered-x.done)+' reserved · '+x.done+' delivered · '+x.missing+' needed</small>':'')+'</div></div>').join('')+(!full&&!data.some(x=>x.total||x.free)?'<p class="empty">Waiting for supplies and approved requests.</p>':'')+'</section>'
+}
+function activity(full=false){
+ return '<section class="card"><div class="row section"><h2>Room activity</h2>'+(full?'':btn('See all','go(2)','ChevronRight','link'))+'</div>'+(s.log.slice(0,full?60:5).map(a=>'<div class="feed"><span class="ico">'+icon(a.icon,16)+'</span><span class="grow">'+esc(a.text)+'</span><time>'+new Date(a.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</time></div>').join('')||'<div class="empty">Activity will appear here.</div>')+'</section>'
+}
+function line(c,title,info,badge,action=''){
+ return '<div class="line"><div class="row"><div class="flex">'+resourceIcon(c)+'<div class="grow"><b>'+title+'</b><small>'+info+'</small></div></div>'+badge+'</div>'+(action&&!s.ended?'<div class="actions">'+action+'</div>':'')+'</div>'
+}
+function task(t){
+ const r=s.needs[t.r],o=s.offers[t.o],stage=t.state;
+ let cmd='',can=solo;
+ if(stage===0){cmd='Claim task';can||=me.role===roles[3]}
+ if(stage===1){cmd='Confirm pickup';can||=me.id===t.v}
+ if(stage===2){cmd='Confirm receipt';can||=me.id===r.owner}
+ const a=cmd&&can?btn(cmd,'taskStep('+t.id+')','Check','soft small')+(solo?'<span class="muted">as '+(stage===2?'Requester':'Volunteer')+'</span>':''):'';
+ return line(r.c,t.n+' '+items[r.c].toLowerCase()+' · #'+(t.id+1),zones[o.z]+' → '+zones[r.z]+' · '+esc(stage===2?r.name:t.by||r.name),pill(['Available','Assigned','In transit','Delivered'][stage],['orange','blue','blue',''][stage]),a)
+}
+function taskStep(id){const t=s.tasks[id];if(solo)me=personas[t.state===2?2:3];run({op:['claim','pickup','confirm'][t.state],id})}
+function work(){
+ const open=s.tasks.filter(t=>t.state<3).reverse(),pending=s.needs.filter(r=>!r.ok).length;
+ const tabs=['Deliveries ('+open.length+')','Requests'+(pending?' ('+pending+')':''),'Completed'];
+ let html='';
+ if(tab===1){
+ html=s.needs.slice().reverse().map(r=>line(r.c,r.n+' '+items[r.c].toLowerCase()+' · '+esc(r.name),zones[r.z]+' · '+levels[r.l]+' priority · '+amount(s,r,3)+' delivered',r.ok?pill(amount(s,r)+' / '+r.n+' covered',amount(s,r)<r.n?'orange':''):pill('Pending','orange'),!r.ok&&(solo||me.id==='host')?btn('Review request','review('+r.id+')','ClipboardList','soft small'):'')).join('')
+ }else html=(tab?s.tasks.filter(t=>t.state===3).reverse():open).map(task).join('');
+ if(!tab&&!open.length&&!s.ended){
+ const gaps=s.needs.filter(r=>r.ok&&amount(s,r)<r.n);
+ if(gaps.length)html='<div class="line"><b>Waiting for supplies</b><small>The next contribution will automatically create a delivery task.</small></div>'+gaps.map(r=>line(r.c,items[r.c]+' · '+zones[r.z],esc(r.name)+' · '+amount(s,r)+' of '+r.n+' covered',pill((r.n-amount(s,r))+' needed','orange'))).join('');
+ }
+ return '<section class="card" id="work"><h2 class="section">'+(s.ended?'Session summary':'Coordination desk')+'</h2><div class="tabs">'+tabs.map((t,i)=>btn(t,'setTab('+i+')','',i===tab?'active':'')).join('')+'</div>'+(html||'<div class="empty">'+['No open deliveries. Matching creates new tasks.','No requests yet.','Confirmed deliveries appear here.'][tab]+'</div>')+'</section>'
+}
+function draw(){
+ const data=stats(s);
+ const inventory='<section class="card"><h2>Supply history</h2>'+(s.offers.slice().reverse().map(o=>line(o.c,o.n+' '+items[o.c].toLowerCase(),esc(o.name)+' · '+zones[o.z],pill(o.left+' available'))).join('')||'<p class="empty">No contributions yet.</p>')+'</section>';
+ root.innerHTML=head()+'<main class="wrap">'+intro()+(view===0?'<div class="grid top">'+hero(data)+coverage(data)+'</div><div class="grid">'+work()+activity()+'</div>':view===1?'<div class="grid">'+coverage(data,true)+inventory+'</div>':'<div class="section">'+activity(true)+'</div>')+'<footer class="row muted"><div class="flex">'+btn('Demo guide','guide()','CircleHelp')+(s.demo?'Sample data':'')+'</div>'+(me.id==='host'?'<div class="actions">'+btn('Fresh demo','resetDemo()','RotateCcw')+(s.ended?'':btn('End session','end()','Flag'))+'</div>':'')+'</footer></main>'
+}
+function showEntry(role,c=0,n=1){
+ popup(role===1?'Contribute supplies':'Request supplies','<p class="muted">'+(role===1?'Matching starts as soon as you contribute.':'Your coordinator reviews the priority.')+'</p><form onsubmit="submitEntry(event,'+role+')"><label for="cat">Resource</label><select id="cat">'+choices(items,c)+'</select><label for="qty">Quantity</label><input type="number" id="qty" min="1" max="10000" required value="'+n+'"><label for="zone">'+(role===1?'Pickup':'Delivery')+' zone</label><select id="zone">'+choices(zones,0)+'</select>'+(role===2?'<label for="priority">Suggested priority</label><select id="priority">'+choices(levels,0)+'</select>':'')+'<button class="btn">'+(role===1?'Confirm contribution':'Send request')+'</button></form>')
+}
+function submitEntry(e,role){e.preventDefault();if(solo)me=personas[role];run({op:role===1?'offer':'need',n:+$('qty').value,c:+$('cat').value,z:+$('zone').value,l:+($('priority')?.value||0)})}
+function review(id){
+ popup('Review request','<p>'+s.needs[id].n+' '+items[s.needs[id].c].toLowerCase()+' for '+zones[s.needs[id].z]+'</p><label>Approved priority</label><select id="level">'+choices(levels,s.needs[id].l)+'</select>'+btn('Approve & match','approve('+id+')','Check','btn wide'))
+}
+function approve(id){if(solo)me=personas[0];run({op:'approve',id,l:+$('level').value})}
+function newRoom(){
+ popup('Start an empty room','<p>Replaces this session and disconnects its participants. There is one room at a time.</p><form onsubmit="event.preventDefault();run({op:\'new\',demo:false,name:$(\'name\').value})"><label>Room name</label><input id="name" maxlength="36" placeholder="Campus drive" required><button class="btn">Create room</button></form>')
+}
+function resetDemo(){popup('Start a fresh demo?','This replaces the current session and disconnects its participants.'+btn('Start fresh','run({op:\'new\',demo:true})','RotateCcw','btn wide'))}
+function end(){popup('End this room?','All actions will stop. You can still review the final totals.'+btn('End session','run({op:\'end\'})','Flag','btn wide'))}
+function leave(){popup('Leave this demo?','You will lose access to your assignments and requests. Finish open tasks first.'+btn('Leave','run({op:\'leave\'})','LogOut','btn wide'))}
+function guide(){popup('Rehearse the demo','<p>In a fresh demo, 70 of 80 food packets have reached recipients.</p><ol><li>Contribute 10 food packets as a provider.</li><li>Check 100% coverage and 70 delivered.</li><li>As a volunteer, claim the new task and confirm pickup.</li><li>As Mira, confirm receipt. Check that 80 are delivered.</li></ol><p>'+(solo?'The action buttons switch roles automatically. Use the role menu to try other requests.':'On another device, join as Requester and select “Play Mira” before the demo. Only one session can take that role.')+'</p><br><small>Approved requests are matched by priority and then by age. Matching prefers the same zone and keeps prior reservations intact.</small>')}
+function invite(){
+ if(solo)return popup('Try it on phones','<p>This file runs a solo demo. For shared mode, use a stable laptop with Node.js 20+ on a trusted Wi-Fi network.</p><ol><li>Extract the entire ZIP.</li><li>Run Start-Windows.bat or node server.js.</li><li>Open the host address on the laptop and click Invite.</li><li>Scan the QR code on each phone.</li></ol><small>Shared mode starts a separate room. Use fictional information only.</small>')
+ popup('Join this room','<p>Connect to the same private Wi-Fi and scan this code.</p><div id="qr"></div><h2 style="text-align:center;letter-spacing:4px">'+room.code+'</h2><p id="url" class="muted" style="text-align:center"></p>'+(room.addresses.length>1?'<label>Laptop network address</label><select id="ip" onchange="showQR()">'+choices(room.addresses,0)+'</select>':'')+'<br><small>Shared demo over local HTTP. Everyone in the room can see the activity. Use fictional data.</small>');showQR()
+}
+async function showQR(){
+ const ip=room.addresses[Number($('ip')?.value||0)];
+ if(!ip){$('qr').textContent='Connect to Wi-Fi, then restart the demo server.';return}
+ $('url').textContent='http://'+ip+':'+location.port+'/#'+room.code;
+ try{const matrix=await api({op:'qr',ip});let path='';matrix.forEach((row,y)=>row.forEach((b,x)=>{if(b)path+='M'+x+' '+y+'h1v1h-1Z'}));
+ if($('qr'))$('qr').innerHTML='<svg viewBox="-4 -4 '+(matrix.length+8)+' '+(matrix.length+8)+'" shape-rendering="crispEdges"><rect x="-4" y="-4" width="150" height="150" fill="white"/><path d="'+path+'"/></svg>'}catch(e){warn(e.message)}
+}
+init()
+</script></body></html>
